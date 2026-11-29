@@ -51,7 +51,7 @@ class Solution {
 
             }
         }int count=0,sum=0;
-        while(!pq.isEmpty()&&count<points.length){
+        while(!pq.isEmpty()&&count<points.length-1){
             Edge e=pq.poll();
             if(dsu.union(e.u,e.v)){
                 count++;
