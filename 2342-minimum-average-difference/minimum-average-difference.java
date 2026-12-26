@@ -1,0 +1,22 @@
+class Solution {
+    public int minimumAverageDifference(int[] nums) {
+        long total=0;
+        for(int i:nums)total+=i;
+        long prefix=0;
+        long minDiff=Long.MAX_VALUE;
+        int ans=-1;
+      for(int i=0;i<nums.length;i++){
+           prefix+=nums[i];
+           long leftAvg=prefix/(i+1);
+           long rightAvg=(i==nums.length-1)?0:
+            (total-prefix)/(nums.length-i-1);
+        long diff=Math.abs(leftAvg-rightAvg);
+        if(diff<minDiff){
+            minDiff=diff;
+            ans=i;
+        }
+      }
+      return ans;
+
+    }
+}
